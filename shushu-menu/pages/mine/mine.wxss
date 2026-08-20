@@ -1,0 +1,229 @@
+.page {
+  padding: 24rpx;
+}
+
+.id-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  background: linear-gradient(135deg, #ffb15c, #ff8a3d);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(242, 112, 28, 0.25);
+}
+
+.id-emoji {
+  font-size: 72rpx;
+}
+
+.id-main {
+  flex: 1;
+  color: #fff;
+}
+
+.id-title {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.id-sub {
+  font-size: 24rpx;
+  margin-top: 6rpx;
+  opacity: 0.92;
+}
+
+.id-tip {
+  font-size: 20rpx;
+  margin-top: 8rpx;
+  opacity: 0.82;
+}
+
+/* 会员卡片 */
+.member-card {
+  margin-bottom: 24rpx;
+}
+
+.member-head {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.member-icon {
+  font-size: 60rpx;
+}
+
+.member-main {
+  flex: 1;
+}
+
+.member-name {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.member-sub {
+  font-size: 22rpx;
+  color: var(--text-3);
+  margin-top: 6rpx;
+}
+
+.member-join {
+  min-width: 120rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  text-align: center;
+  padding: 0 24rpx;
+  border-radius: 30rpx;
+  background: var(--primary);
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.wallet-empty {
+  font-size: 24rpx;
+  color: var(--text-3);
+  padding: 24rpx 0;
+  line-height: 1.6;
+}
+
+.wallet-group-title {
+  font-size: 24rpx;
+  color: var(--text-2);
+  margin: 16rpx 0 12rpx;
+  font-weight: 600;
+}
+
+.ticket {
+  display: flex;
+  align-items: center;
+  background: var(--primary-soft);
+  border-radius: 16rpx;
+  padding: 22rpx 24rpx;
+  margin-bottom: 14rpx;
+}
+
+.ticket.invalid {
+  opacity: 0.55;
+  background: #f3ece5;
+}
+
+.ticket-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 150rpx;
+  flex-shrink: 0;
+  border-right: 2rpx dashed rgba(242, 112, 28, 0.4);
+  padding-right: 16rpx;
+}
+
+.ticket-money {
+  color: var(--price);
+  font-size: 40rpx;
+  font-weight: 800;
+}
+
+.ticket-th {
+  font-size: 20rpx;
+  color: var(--text-2);
+  margin-top: 4rpx;
+}
+
+.ticket-right {
+  flex: 1;
+  padding-left: 22rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.ticket-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.ticket-flag {
+  font-size: 20rpx;
+  color: var(--text-3);
+  margin-top: 6rpx;
+}
+
+.entry-card {
+  display: flex;
+  justify-content: space-around;
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+  padding: 16rpx 0;
+}
+
+.entry-emoji {
+  font-size: 52rpx;
+}
+
+.entry-text {
+  font-size: 24rpx;
+  color: var(--text-2);
+}
+
+.admin-card {
+  margin-bottom: 24rpx;
+  padding: 24rpx 28rpx;
+}
+
+.admin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-main {
+  flex: 1;
+}
+
+.admin-title {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.admin-sub {
+  font-size: 22rpx;
+  color: var(--text-3);
+  margin-top: 6rpx;
+}
+
+.admin-sub.on {
+  color: #34b37a;
+}
+
+.admin-btns {
+  display: flex;
+  gap: 14rpx;
+  flex-shrink: 0;
+}
+
+.admin-btn {
+  min-width: 96rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  text-align: center;
+  padding: 0 20rpx;
+  border-radius: 30rpx;
+  background: var(--primary);
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.admin-btn.ghost {
+  background: #fff;
+  color: var(--text-2);
+  border: 2rpx solid var(--line);
+}

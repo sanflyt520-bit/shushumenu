@@ -1,0 +1,29 @@
+<view class="page">
+  <scroll-view scroll-y class="order-scroll" show-scrollbar="{{false}}">
+    <view wx:for="{{orders}}" wx:key="id" class="order-card" data-id="{{item.id}}" bindtap="goStatus">
+      <view class="order-head">
+        <view class="order-head-left">
+          <text class="order-no">订单号 {{item.no}}</text>
+          <text class="order-status {{item.refunded ? 'refunded' : item.paid ? 'paid' : 'unpaid'}}">{{item.statusText}}</text>
+        </view>
+        <text class="order-time">{{item.dateStr}} {{item.timeStr}}</text>
+      </view>
+      <view class="pickup-row" wx:if="{{item.paid}}">
+        <text class="pickup-no">取餐号 {{item.pickupNo}}</text>
+        <text class="pickup-phase">{{item.phaseText}}</text>
+      </view>
+      <view class="order-lines">{{item.lineSummary}}</view>
+      <view class="order-foot">
+        <text class="order-discount" wx:if="{{item.totalDiscountText !== '0.00'}}">已优惠 ¥{{item.totalDiscountText}}</text>
+        <text class="order-pay">实付 <text class="price"><text class="yuan">¥</text>{{item.payableText}}</text></text>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{!orders.length}}">
+      <text class="empty-emoji">🧾</text>
+      <text class="empty-tip">还没有订单，去点菜吧</text>
+    </view>
+
+    <view class="safe-pad"></view>
+  </scroll-view>
+</view>

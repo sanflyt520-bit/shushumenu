@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="card">
+    <view class="card-title">输入兑换码</view>
+    <view class="redeem-input-row">
+      <input
+        class="redeem-input"
+        placeholder="请输入商家给的兑换码"
+        placeholder-class="placeholder"
+        value="{{code}}"
+        bindinput="onInput"
+        maxlength="20"
+      />
+    </view>
+    <view class="btn redeem-btn" bindtap="doRedeem">立即兑换</view>
+    <view class="field-tip">一码一人一次，兑换后存入卡包、仅本机可用。输入商家 CDK 可解锁后台。</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">已兑换（{{redeemed.length}}）</view>
+    <view wx:if="{{!redeemed.length}}" class="redeem-empty">还没有兑换记录</view>
+    <view wx:for="{{redeemed}}" wx:key="code" class="redeem-item">
+      <view class="redeem-item-left">
+        <text class="redeem-code">{{item.code}}</text>
+        <text class="redeem-name">{{item.name}}</text>
+      </view>
+      <text class="redeem-amt">满{{item.thresholdText}}减{{item.amountText}}</text>
+    </view>
+  </view>
+
+  <view class="safe-pad"></view>
+</view>

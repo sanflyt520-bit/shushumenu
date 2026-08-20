@@ -1,0 +1,188 @@
+/* 全局主题：奶酪 + 暖橙的「鼠鼠」配色 */
+page {
+  --bg: #fff8f0;
+  --card: #ffffff;
+  --primary: #ff8a3d;
+  --primary-deep: #f2701c;
+  --primary-soft: #fff0e4;
+  --cheese: #ffc94d;
+  --text: #3d2c1e;
+  --text-2: #8b7969;
+  --text-3: #bcaa99;
+  --price: #e8543f;
+  --line: #f4ebe1;
+  --ok: #34b37a;
+
+  background: var(--bg);
+  color: var(--text);
+  font-size: 28rpx;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+input,
+textarea,
+button,
+scroll-view {
+  box-sizing: border-box;
+}
+
+/* ---------- 通用卡片 ---------- */
+.card {
+  background: var(--card);
+  border-radius: 24rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(180, 140, 100, 0.06);
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn:active {
+  background: var(--primary-deep);
+}
+
+.btn-ghost {
+  background: var(--primary-soft);
+  color: var(--primary-deep);
+}
+
+.btn-plain {
+  background: #f6f1eb;
+  color: var(--text-2);
+}
+
+.btn-disabled {
+  background: #e8ded4 !important;
+  color: #fff !important;
+}
+
+.btn-sm {
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0 26rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+/* ---------- 价格 ---------- */
+.price {
+  color: var(--price);
+  font-weight: 700;
+  font-family: "DIN Alternate", -apple-system, sans-serif;
+}
+
+.price-origin {
+  color: var(--text-3);
+  font-size: 22rpx;
+  text-decoration: line-through;
+  margin-left: 8rpx;
+}
+
+.yuan {
+  font-size: 0.72em;
+  margin-right: 2rpx;
+}
+
+/* ---------- 标签 ---------- */
+.tag {
+  display: inline-block;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  line-height: 1.6;
+  background: var(--primary-soft);
+  color: var(--primary-deep);
+  margin-right: 8rpx;
+}
+
+.tag-cut {
+  background: linear-gradient(135deg, #ff7a5c, #e8543f);
+  color: #fff;
+}
+
+.tag-gray {
+  background: #f3ece5;
+  color: var(--text-3);
+}
+
+/* ---------- 空状态 ---------- */
+.empty {
+  padding: 140rpx 0;
+  text-align: center;
+  color: var(--text-3);
+}
+
+.empty-emoji {
+  font-size: 96rpx;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.empty-tip {
+  font-size: 26rpx;
+}
+
+/* ---------- 表单 ---------- */
+.field {
+  display: flex;
+  align-items: center;
+  min-height: 100rpx;
+  border-bottom: 2rpx solid var(--line);
+}
+
+.field:last-child {
+  border-bottom: none;
+}
+
+.field-label {
+  width: 190rpx;
+  flex-shrink: 0;
+  color: var(--text-2);
+  font-size: 28rpx;
+}
+
+.field-input {
+  flex: 1;
+  font-size: 30rpx;
+  color: var(--text);
+}
+
+.field-tip {
+  font-size: 22rpx;
+  color: var(--text-3);
+  padding: 12rpx 0 20rpx 190rpx;
+  line-height: 1.5;
+}
+
+.placeholder {
+  color: #cfc0b1;
+}
+
+/* 底部占位，避免被吸底栏遮住 */
+.safe-pad {
+  height: 200rpx;
+}

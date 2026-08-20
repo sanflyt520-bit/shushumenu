@@ -1,0 +1,108 @@
+<view class="page">
+  <view class="card form">
+    <view class="field">
+      <text class="field-label">店名</text>
+      <input
+        class="field-input"
+        placeholder="例如：鼠鼠食堂"
+        placeholder-class="placeholder"
+        data-field="shopName"
+        value="{{settings.shopName}}"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="field">
+      <text class="field-label">slogan</text>
+      <input
+        class="field-input"
+        placeholder="一句有趣的标语"
+        placeholder-class="placeholder"
+        data-field="slogan"
+        value="{{settings.slogan}}"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="field">
+      <text class="field-label">打包费</text>
+      <input
+        class="field-input"
+        type="digit"
+        placeholder="0.00"
+        placeholder-class="placeholder"
+        data-field="packFee"
+        value="{{settings.packFee}}"
+        bindinput="onInput"
+      />
+      <text class="unit">元/单</text>
+    </view>
+
+    <view class="field">
+      <text class="field-label">起送价</text>
+      <input
+        class="field-input"
+        type="digit"
+        placeholder="0 = 不限"
+        placeholder-class="placeholder"
+        data-field="minOrder"
+        value="{{settings.minOrder}}"
+        bindinput="onInput"
+      />
+      <text class="unit">元</text>
+    </view>
+
+    <view class="field">
+      <text class="field-label">商家 CDK</text>
+      <input
+        class="field-input"
+        placeholder="输入后存为大写"
+        placeholder-class="placeholder"
+        data-field="adminCode"
+        value="{{settings.adminCode}}"
+        bindinput="onInput"
+      />
+    </view>
+    <view class="field-tip">在「我的 → 兑换码」输入此 CDK 可解锁菜品/优惠/账单/设置等商家后台入口。</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">会员与满减</view>
+    <view class="switch-row">
+      <text>默认按会员价展示</text>
+      <switch checked="{{settings.memberMode}}" color="#FF8A3D" data-field="memberMode" bindchange="onSwitch" />
+    </view>
+    <view class="field-tip">开启后，菜单页和账单都优先按会员价结算。</view>
+
+    <view class="switch-row">
+      <text>多档满减叠加</text>
+      <switch checked="{{settings.fullReduceMode === 'stack'}}" color="#FF8A3D" data-field="fullReduceMode" bindchange="onModeChange" />
+    </view>
+    <view class="field-tip">关闭时只享受减免最多的一档；开启时满足多档可叠加。</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">支付设置</view>
+    <view class="switch-row">
+      <text>启用微信支付</text>
+      <switch checked="{{settings.payMode === 'wechat'}}" color="#34B37A" bindchange="onPayModeChange" />
+    </view>
+    <view class="field-tip">关闭时用「模拟支付」（无需商户号，本地演示）；开启后需填写下方后端地址。</view>
+
+    <view class="field">
+      <text class="field-label">支付后端地址</text>
+      <input
+        class="field-input"
+        placeholder="https://your.domain.com"
+        placeholder-class="placeholder"
+        data-field="payBaseUrl"
+        value="{{settings.payBaseUrl}}"
+        bindinput="onInput"
+      />
+    </view>
+    <view class="field-tip">微信支付必须由你自己的后端完成下单与签名，后端示例见项目 server/ 目录。</view>
+  </view>
+
+  <view class="btn save-btn" bindtap="save">保存设置</view>
+  <view class="safe-pad"></view>
+</view>

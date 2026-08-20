@@ -1,0 +1,66 @@
+{
+  "pages": [
+    "pages/menu/menu",
+    "pages/cart/cart",
+    "pages/manage/manage",
+    "pages/dish-edit/dish-edit",
+    "pages/promo/promo",
+    "pages/promo-edit/promo-edit",
+    "pages/orders/orders",
+    "pages/settings/settings",
+    "pages/codes/codes",
+    "pages/mine/mine",
+    "pages/claim/claim",
+    "pages/redeem/redeem",
+    "pages/mine-orders/mine-orders",
+    "pages/order-status/order-status"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FF8A3D",
+    "navigationBarTitleText": "鼠鼠菜单",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF8F0",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#A89685",
+    "selectedColor": "#FF8A3D",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/menu/menu",
+        "text": "点菜",
+        "iconPath": "assets/tab-menu.png",
+        "selectedIconPath": "assets/tab-menu-on.png"
+      },
+      {
+        "pagePath": "pages/manage/manage",
+        "text": "菜品",
+        "iconPath": "assets/tab-dish.png",
+        "selectedIconPath": "assets/tab-dish-on.png"
+      },
+      {
+        "pagePath": "pages/promo/promo",
+        "text": "优惠",
+        "iconPath": "assets/tab-promo.png",
+        "selectedIconPath": "assets/tab-promo-on.png"
+      },
+      {
+        "pagePath": "pages/orders/orders",
+        "text": "账单",
+        "iconPath": "assets/tab-order.png",
+        "selectedIconPath": "assets/tab-order-on.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "assets/tab-mine.png",
+        "selectedIconPath": "assets/tab-mine-on.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

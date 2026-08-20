@@ -1,0 +1,57 @@
+.page {
+  padding: 24rpx;
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+.form {
+  margin-bottom: 24rpx;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  min-height: 100rpx;
+  border-bottom: 2rpx solid var(--line);
+}
+
+.field:last-child {
+  border-bottom: none;
+}
+
+.field-label {
+  width: 160rpx;
+  flex-shrink: 0;
+  color: var(--text-2);
+  font-size: 28rpx;
+}
+
+.field-input {
+  flex: 1;
+  font-size: 30rpx;
+  color: var(--text);
+}
+
+.unit {
+  color: var(--text-3);
+  font-size: 24rpx;
+  margin-left: 10rpx;
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 90rpx;
+  font-size: 30rpx;
+}
+
+.field-tip {
+  font-size: 22rpx;
+  color: var(--text-3);
+  padding-bottom: 12rpx;
+}
+
+.save-btn {
+  margin-bottom: 40rpx;
+}

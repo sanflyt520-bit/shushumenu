@@ -1,0 +1,216 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg);
+}
+
+.add-bar {
+  padding: 24rpx;
+  background: #fff;
+  border-bottom: 2rpx solid var(--line);
+  flex-shrink: 0;
+}
+
+.add-bar .btn {
+  margin-bottom: 12rpx;
+}
+
+.add-bar .hint {
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.promo-scroll {
+  flex: 1;
+  padding: 24rpx;
+}
+
+.promo-card {
+  background: #fff;
+  border-radius: 22rpx;
+  padding: 26rpx;
+  margin-bottom: 20rpx;
+}
+
+.promo-header {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-bottom: 16rpx;
+}
+
+.promo-tag {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.promo-tag.type-fullReduce { background: #e8543f; }
+.promo-tag.type-discount { background: #8b5cf6; }
+.promo-tag.type-coupon { background: #34b37a; }
+.promo-tag.type-secondHalf { background: var(--primary); }
+
+.promo-name {
+  flex: 1;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.promo-name.off {
+  color: var(--text-3);
+}
+
+.promo-body {
+  padding-bottom: 18rpx;
+  border-bottom: 2rpx dashed var(--line);
+  margin-bottom: 14rpx;
+}
+
+.promo-detail {
+  font-size: 28rpx;
+  color: var(--text);
+  margin-bottom: 8rpx;
+}
+
+.promo-valid {
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.promo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 24rpx;
+}
+
+.status.on {
+  color: var(--ok);
+}
+
+.status.off {
+  color: var(--text-3);
+}
+
+.del {
+  color: var(--price);
+  padding: 8rpx 12rpx;
+}
+
+/* ---------- 顾客模式：可领取的优惠券 ---------- */
+.tip-bar {
+  font-size: 22rpx;
+  color: var(--text-2);
+  background: var(--primary-soft);
+  border-radius: 14rpx;
+  padding: 18rpx 22rpx;
+  margin: 24rpx 24rpx 20rpx;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.claim-scroll {
+  flex: 1;
+  padding: 0 24rpx;
+}
+
+.claim-card {
+  display: flex;
+  align-items: center;
+  background: var(--card);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(180, 140, 100, 0.06);
+}
+
+.claim-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 160rpx;
+  flex-shrink: 0;
+  border-right: 2rpx dashed var(--line);
+  padding-right: 16rpx;
+}
+
+.claim-money {
+  color: var(--price);
+  font-size: 46rpx;
+  font-weight: 800;
+}
+
+.claim-th {
+  font-size: 20rpx;
+  color: var(--text-2);
+  margin-top: 4rpx;
+}
+
+.claim-mid {
+  flex: 1;
+  padding: 0 20rpx;
+}
+
+.claim-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.claim-progress {
+  margin-top: 12rpx;
+}
+
+.claim-bar {
+  height: 12rpx;
+  background: #f0e6da;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.claim-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffb15c, #ff8a3d);
+  border-radius: 6rpx;
+}
+
+.claim-bar-fill.remaining {
+  background: linear-gradient(90deg, #7ed6a6, #34b37a);
+}
+
+.claim-progress-text {
+  font-size: 20rpx;
+  color: var(--text-3);
+  margin-top: 8rpx;
+  display: block;
+}
+
+.claim-valid {
+  font-size: 20rpx;
+  color: var(--text-3);
+  margin-top: 8rpx;
+}
+
+.claim-right {
+  flex-shrink: 0;
+}
+
+.claim-btn {
+  min-width: 110rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  text-align: center;
+  padding: 0 22rpx;
+  border-radius: 32rpx;
+  background: var(--primary);
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.claim-btn.disabled {
+  background: #e8ded4;
+  color: #fff;
+}

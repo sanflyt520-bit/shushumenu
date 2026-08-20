@@ -1,0 +1,67 @@
+<view class="page">
+  <view class="top-actions">
+    <view class="btn btn-ghost btn-sm" bindtap="goAdd">+ 新增菜品</view>
+    <view class="btn btn-ghost btn-sm" bindtap="showCategoryModal">+ 新增分类</view>
+    <view class="btn btn-plain btn-sm" bindtap="goSettings">设置</view>
+  </view>
+
+  <scroll-view scroll-y class="manage-scroll" show-scrollbar="{{false}}">
+    <view wx:for="{{groups}}" wx:key="category" wx:for-item="group" class="group">
+      <view class="group-title">
+        <text>{{group.category}}</text>
+        <text
+          wx:if="{{group.category !== '未分类'}}"
+          class="group-del"
+          data-name="{{group.category}}"
+          bindtap="deleteCategory"
+        >删除</text>
+      </view>
+
+      <view wx:for="{{group.dishes}}" wx:key="id" class="dish-row">
+        <view class="dish-row-main" bindtap="goEdit" data-id="{{item.id}}">
+          <image wx:if="{{item.image}}" class="dish-img" src="{{item.image}}" mode="aspectFill" />
+          <text wx:else class="dish-emoji">{{item.emoji}}</text>
+          <view class="dish-info">
+            <view class="dish-name">
+              {{item.name}}
+              <text wx:if="{{!item.onSale}}" class="tag tag-gray">已下架</text>
+            </view>
+            <view class="dish-price-row">
+              <text class="price">¥{{item.price}}</text>
+              <text wx:if="{{item.memberPrice}}" class="sub">会员 ¥{{item.memberPrice}}</text>
+              <text wx:if="{{item.specialPrice}}" class="sub">特价 ¥{{item.specialPrice}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="dish-row-actions">
+          <view
+            class="sale-btn {{item.onSale ? 'on' : ''}}"
+            data-id="{{item.id}}"
+            bindtap="toggleSale"
+          >{{item.onSale ? '下架' : '上架'}}</view>
+          <view class="del-btn" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="deleteDish">删除</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="safe-pad"></view>
+  </scroll-view>
+
+  <!-- 分类弹窗 -->
+  <view class="modal-mask" wx:if="{{showCategoryModal}}" bindtap="closeCategoryModal"></view>
+  <view class="modal" wx:if="{{showCategoryModal}}">
+    <view class="modal-title">新增分类</view>
+    <input
+      class="modal-input"
+      placeholder="例如：热菜、饮品"
+      placeholder-class="placeholder"
+      value="{{newCategoryName}}"
+      bindinput="onCategoryInput"
+      focus
+    />
+    <view class="modal-btns">
+      <view class="btn btn-plain btn-sm" bindtap="closeCategoryModal">取消</view>
+      <view class="btn btn-sm" bindtap="addCategory">确定</view>
+    </view>
+  </view>
+</view>

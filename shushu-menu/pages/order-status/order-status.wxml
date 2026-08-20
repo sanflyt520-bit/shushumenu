@@ -1,0 +1,61 @@
+<view class="page" wx:if="{{order}}">
+  <!-- 取餐号 -->
+  <view class="hero">
+    <text class="hero-label">取餐号</text>
+    <text class="hero-no">{{order.pickupNo}}</text>
+    <text class="hero-status">{{statusText}}</text>
+  </view>
+
+  <!-- 制作进度（仅已支付） -->
+  <view class="card" wx:if="{{order.status === 'paid'}}">
+    <view class="card-title">制作进度</view>
+    <view class="steps">
+      <view class="step {{phaseIndex >= 0 ? 'on' : ''}}">
+        <view class="dot"></view>
+        <text>待接单</text>
+      </view>
+      <view class="step {{phaseIndex >= 1 ? 'on' : ''}}">
+        <view class="dot"></view>
+        <text>制作中</text>
+      </view>
+      <view class="step {{phaseIndex >= 2 ? 'on' : ''}}">
+        <view class="dot"></view>
+        <text>可取餐</text>
+      </view>
+      <view class="step {{phaseIndex >= 3 ? 'on' : ''}}">
+        <view class="dot"></view>
+        <text>已完成</text>
+      </view>
+    </view>
+    <text class="phase-tip">当前状态：{{phaseText}}</text>
+  </view>
+
+  <!-- 退款提示 -->
+  <view class="card refund-card" wx:if="{{order.status === 'refunded'}}">
+    <text class="refund-title">本单已退款</text>
+    <text class="refund-reason">原因：{{order.refundReason}}</text>
+  </view>
+
+  <!-- 未支付提示 -->
+  <view class="card refund-card" wx:if="{{order.status === 'unpaid'}}">
+    <text class="refund-title">尚未支付</text>
+    <text class="refund-reason">支付完成后才会生成有效取餐号</text>
+  </view>
+
+  <!-- 明细 -->
+  <view class="card">
+    <view class="card-title">订单明细</view>
+    <view wx:for="{{order.lines}}" wx:key="dishId" class="line">
+      <text class="line-name">{{item.emoji}} {{item.name}} ×{{item.qty}}</text>
+      <text class="line-price">¥{{item.lineTotalText}}</text>
+    </view>
+    <view class="foot">
+      <text>实付</text>
+      <text class="price"><text class="yuan">¥</text>{{order.payableText}}</text>
+    </view>
+    <view class="meta">单号 {{order.no}} · {{order.dateStr}} {{order.timeStr}}</view>
+    <view class="meta" wx:if="{{order.remark}}">备注：{{order.remark}}</view>
+  </view>
+
+  <view class="safe-pad"></view>
+</view>

@@ -1,0 +1,111 @@
+.page {
+  padding: 24rpx;
+}
+
+.tip-bar {
+  font-size: 22rpx;
+  color: var(--text-2);
+  background: var(--primary-soft);
+  border-radius: 14rpx;
+  padding: 18rpx 22rpx;
+  margin-bottom: 20rpx;
+  line-height: 1.5;
+}
+
+.claim-card {
+  display: flex;
+  align-items: center;
+  background: var(--card);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(180, 140, 100, 0.06);
+}
+
+.claim-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 160rpx;
+  flex-shrink: 0;
+  border-right: 2rpx dashed var(--line);
+  padding-right: 16rpx;
+}
+
+.claim-money {
+  color: var(--price);
+  font-size: 46rpx;
+  font-weight: 800;
+}
+
+.claim-th {
+  font-size: 20rpx;
+  color: var(--text-2);
+  margin-top: 4rpx;
+}
+
+.claim-mid {
+  flex: 1;
+  padding: 0 20rpx;
+}
+
+.claim-name {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.claim-progress {
+  margin-top: 12rpx;
+}
+
+.claim-bar {
+  height: 12rpx;
+  background: #f0e6da;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.claim-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ffb15c, #ff8a3d);
+  border-radius: 6rpx;
+}
+
+.claim-bar-fill.remaining {
+  background: linear-gradient(90deg, #7ed6a6, #34b37a);
+}
+
+.claim-progress-text {
+  font-size: 20rpx;
+  color: var(--text-3);
+  margin-top: 8rpx;
+  display: block;
+}
+
+.claim-valid {
+  font-size: 20rpx;
+  color: var(--text-3);
+  margin-top: 8rpx;
+}
+
+.claim-right {
+  flex-shrink: 0;
+}
+
+.claim-btn {
+  min-width: 110rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  text-align: center;
+  padding: 0 22rpx;
+  border-radius: 32rpx;
+  background: var(--primary);
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.claim-btn.disabled {
+  background: #e8ded4;
+  color: #fff;
+}

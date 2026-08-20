@@ -1,0 +1,135 @@
+<view class="page">
+  <view class="form card">
+    <view class="field">
+      <text class="field-label">优惠类型</text>
+      <picker class="field-input" mode="selector" range="{{types}}" range-key="label" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="picker-value">
+          {{types[typeIndex].label}}
+          <text class="arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="field-label">活动名称</text>
+      <input
+        class="field-input"
+        placeholder="例如：新客立减"
+        placeholder-class="placeholder"
+        data-field="name"
+        value="{{promo.name}}"
+        bindinput="onInput"
+      />
+    </view>
+
+    <!-- 满减 / 优惠券 / 限量领券 -->
+    <view class="field" wx:if="{{promo.type === 'fullReduce' || promo.type === 'coupon' || promo.type === 'claim'}}">
+      <text class="field-label">门槛金额</text>
+      <input
+        class="field-input"
+        type="digit"
+        placeholder="0.00"
+        placeholder-class="placeholder"
+        data-field="threshold"
+        value="{{promo.threshold}}"
+        bindinput="onInput"
+      />
+      <text class="unit">元</text>
+    </view>
+
+    <view class="field" wx:if="{{promo.type === 'fullReduce' || promo.type === 'coupon' || promo.type === 'claim'}}">
+      <text class="field-label">减免金额</text>
+      <input
+        class="field-input"
+        type="digit"
+        placeholder="0.00"
+        placeholder-class="placeholder"
+        data-field="amount"
+        value="{{promo.amount}}"
+        bindinput="onInput"
+      />
+      <text class="unit">元</text>
+    </view>
+
+    <!-- 限量领券：发放份数 + 每人限领 -->
+    <block wx:if="{{promo.type === 'claim'}}">
+      <view class="field">
+        <text class="field-label">发放份数</text>
+        <input
+          class="field-input"
+          type="number"
+          placeholder="例如 100"
+          placeholder-class="placeholder"
+          data-field="total"
+          value="{{promo.total}}"
+          bindinput="onInput"
+        />
+        <text class="unit">份</text>
+      </view>
+      <view class="field">
+        <text class="field-label">每人限领</text>
+        <input
+          class="field-input"
+          type="number"
+          placeholder="1"
+          placeholder-class="placeholder"
+          data-field="perUserLimit"
+          value="{{promo.perUserLimit}}"
+          bindinput="onInput"
+        />
+        <text class="unit">张</text>
+      </view>
+      <view class="field-tip">顾客在「领券中心」领取，领完即止；每人最多领 {{promo.perUserLimit || 1}} 张，领后存入卡包，结账时可用。</view>
+    </block>
+
+    <!-- 整单折扣 -->
+    <view class="field" wx:if="{{promo.type === 'discount'}}">
+      <text class="field-label">折扣</text>
+      <input
+        class="field-input"
+        type="digit"
+        placeholder="填写 1-99 的整数，如 88 = 88折"
+        placeholder-class="placeholder"
+        data-field="rate"
+        value="{{promo.rate}}"
+        bindinput="onInput"
+      />
+      <text class="unit">%</text>
+    </view>
+
+    <!-- 第二份半价：选择生效菜品 -->
+    <view wx:if="{{promo.type === 'secondHalf'}}" class="scope-section">
+      <view class="field-label">生效菜品（不选则全部生效）</view>
+      <view class="scope-list">
+        <view
+          wx:for="{{dishes}}"
+          wx:key="id"
+          class="scope-item {{selectedScope.indexOf(item.id) >= 0 ? 'selected' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="toggleScope"
+        >
+          <text>{{item.emoji}} {{item.name}}</text>
+          <text wx:if="{{selectedScope.indexOf(item.id) >= 0}}" class="check">✓</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">有效期</text>
+      <picker class="field-input" mode="date" value="{{promo.validUntil}}" bindchange="onDateChange">
+        <view class="picker-value">
+          {{promo.validUntil || '长期有效'}}
+          <text class="arrow">▾</text>
+        </view>
+      </picker>
+      <text wx:if="{{promo.validUntil}}" class="clear-date" bindtap="clearDate">清除</text>
+    </view>
+  </view>
+
+  <view class="tip">
+    💡 优惠叠加规则：单品价（特价/会员）→ 第二份半价 → 整单折扣 → 满减 → 优惠券。
+  </view>
+
+  <view class="btn save-btn" bindtap="save">保存优惠</view>
+  <view class="safe-pad"></view>
+</view>

@@ -1,0 +1,5 @@
+{
+  "navigationBarTitleText": "订单账单",
+  "backgroundColor": "#FFF8F0",
+  "enablePullDownRefresh": true
+}

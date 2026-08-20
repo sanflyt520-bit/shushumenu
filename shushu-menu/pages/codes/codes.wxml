@@ -1,0 +1,71 @@
+<view class="page">
+  <!-- 新建兑换码批次 -->
+  <view class="card">
+    <view class="card-title">生成兑换码</view>
+    <view class="field">
+      <text class="field-label">活动名称</text>
+      <input class="field-input" placeholder="例如：开业暗号券" placeholder-class="placeholder" data-field="name" value="{{form.name}}" bindinput="onInput" />
+    </view>
+    <view class="field">
+      <text class="field-label">门槛金额</text>
+      <input class="field-input" type="digit" placeholder="0.00" placeholder-class="placeholder" data-field="threshold" value="{{form.threshold}}" bindinput="onInput" />
+      <text class="unit">元</text>
+    </view>
+    <view class="field">
+      <text class="field-label">券面额</text>
+      <input class="field-input" type="digit" placeholder="0.00" placeholder-class="placeholder" data-field="amount" value="{{form.amount}}" bindinput="onInput" />
+      <text class="unit">元</text>
+    </view>
+    <view class="field">
+      <text class="field-label">生成份数</text>
+      <input class="field-input" type="number" placeholder="例如 50" placeholder-class="placeholder" data-field="count" value="{{form.count}}" bindinput="onInput" />
+      <text class="unit">份</text>
+    </view>
+    <view class="field">
+      <text class="field-label">有效期</text>
+      <picker class="field-input" mode="date" value="{{form.validUntil}}" bindchange="onDateChange">
+        <view class="picker-value">{{form.validUntil || '长期有效'}}<text class="arrow">▾</text></view>
+      </picker>
+    </view>
+    <view class="field-tip">批量生成、无需云端校验。顾客在「我的 → 兑换码」输入即存入卡包，一码一人一次，绑定本机用户。</view>
+    <view class="btn create-btn" bindtap="create">生成兑换码</view>
+  </view>
+
+  <!-- 已有批次 -->
+  <view class="card" wx:for="{{batches}}" wx:key="id">
+    <view class="batch-header">
+      <view class="batch-info">
+        <view class="batch-name">{{item.name}}</view>
+        <view class="batch-meta">满 ¥{{item.thresholdText}} 减 ¥{{item.amountText}} · 已用 {{item.used}}/{{item.total}}</view>
+      </view>
+      <switch checked="{{item.enabled}}" color="#FF8A3D" data-id="{{item.id}}" bindchange="toggleBatch" />
+    </view>
+    <view class="batch-valid">有效期：{{item.validUntil || '长期有效'}}</view>
+
+    <view class="code-list">
+      <view
+        wx:for="{{item.codes}}"
+        wx:for-item="c"
+        wx:key="code"
+        class="code-chip {{c.used ? 'used' : ''}}"
+        data-code="{{c.code}}"
+        bindtap="copyCode"
+      >
+        <text class="code-text">{{c.code}}</text>
+        <text class="code-flag">{{c.used ? '已用' : '复制'}}</text>
+      </view>
+    </view>
+
+    <view class="batch-footer">
+      <text class="copy-all" data-id="{{item.id}}" bindtap="copyAll">复制全部</text>
+      <text class="del" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="deleteBatch">删除</text>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{!batches.length}}">
+    <text class="empty-emoji">🎟</text>
+    <text class="empty-tip">还没有兑换码活动</text>
+  </view>
+
+  <view class="safe-pad"></view>
+</view>

@@ -1,0 +1,90 @@
+.page {
+  padding: 24rpx;
+}
+
+.create-btn {
+  margin-top: 12rpx;
+}
+
+.batch-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.batch-name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.batch-meta {
+  font-size: 24rpx;
+  color: var(--text-2);
+  margin-top: 4rpx;
+}
+
+.batch-valid {
+  font-size: 22rpx;
+  color: var(--text-3);
+  margin-bottom: 16rpx;
+}
+
+.code-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.code-chip {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 12rpx 20rpx;
+  background: var(--primary-soft);
+  border-radius: 12rpx;
+  border: 2rpx dashed var(--primary);
+}
+
+.code-chip.used {
+  background: #f3ece5;
+  border-color: #e6dccf;
+  opacity: 0.7;
+}
+
+.code-text {
+  font-size: 26rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  color: var(--primary-deep);
+}
+
+.code-chip.used .code-text {
+  color: var(--text-3);
+}
+
+.code-flag {
+  font-size: 20rpx;
+  color: var(--primary-deep);
+}
+
+.code-chip.used .code-flag {
+  color: var(--text-3);
+}
+
+.batch-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 32rpx;
+  margin-top: 16rpx;
+}
+
+.copy-all {
+  font-size: 24rpx;
+  color: var(--primary-deep);
+}
+
+.del {
+  font-size: 24rpx;
+  color: var(--text-3);
+}

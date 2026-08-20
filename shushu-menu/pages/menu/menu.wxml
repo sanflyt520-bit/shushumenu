@@ -1,0 +1,149 @@
+<view class="page">
+  <!-- 头部 -->
+  <view class="header">
+    <view class="header-inner">
+      <view class="shop-name">{{shopName}}</view>
+      <view class="slogan">{{slogan}}</view>
+      <view class="header-actions">
+        <view class="member-toggle {{isMember ? 'on' : ''}}" bindtap="joinMember">
+          <text class="member-icon">{{isMember ? '✅' : '👑'}}</text>
+          <text>{{isMember ? '已入会·享会员价' : '免费入会'}}</text>
+        </view>
+        <view class="manage-entry" bindtap="goManage">
+          <text>管理</text>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 菜单主体 -->
+  <view class="menu-body">
+    <!-- 左侧分类 -->
+    <scroll-view class="category-bar" scroll-y scroll-with-animation>
+      <view
+        wx:for="{{categories}}"
+        wx:key="*this"
+        class="category-item {{activeIndex === index ? 'active' : ''}}"
+        data-idx="{{index}}"
+        bindtap="tapCategory"
+      >
+        {{item}}
+      </view>
+    </scroll-view>
+
+    <!-- 右侧菜品 -->
+    <scroll-view
+      class="menu-list"
+      scroll-y
+      scroll-into-view="{{toView}}"
+      scroll-with-animation
+      enhanced
+      show-scrollbar="{{false}}"
+      bindscroll="onScroll"
+    >
+      <block wx:for="{{groups}}" wx:key="category" wx:for-item="group">
+        <view
+          class="menu-section"
+          id="sec-{{group.idx}}"
+          data-idx="{{group.idx}}"
+        >
+          <view class="section-title">{{group.category}}</view>
+          <view class="dish-list">
+            <view wx:for="{{group.dishes}}" wx:key="id" class="dish-card">
+              <image wx:if="{{item.image}}" class="dish-img" src="{{item.image}}" mode="aspectFill" />
+              <view wx:else class="dish-emoji">{{item.emoji}}</view>
+              <view class="dish-info">
+                <view class="dish-name">{{item.name}}</view>
+                <view class="dish-desc" wx:if="{{item.desc}}">{{item.desc}}</view>
+                <view class="dish-tags">
+                  <text wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this" class="tag">{{tag}}</text>
+                </view>
+                <view class="dish-bottom">
+                  <view class="dish-price">
+                    <text class="price"><text class="yuan">¥</text>{{item._priceText}}</text>
+                    <text class="price-origin" wx:if="{{item._hasCut}}">¥{{item._originText}}</text>
+                    <text class="save-tag" wx:if="{{item._hasCut}}">省{{item._saveText}}</text>
+                  </view>
+                  <view class="qty-box">
+                    <view
+                      wx:if="{{cart[item.id]}}"
+                      class="qty-btn minus"
+                      data-id="{{item.id}}"
+                      data-delta="-1"
+                      bindtap="bumpQty"
+                    >-</view>
+                    <input
+                      wx:if="{{cart[item.id]}}"
+                      class="qty-input"
+                      type="number"
+                      value="{{cart[item.id]}}"
+                      data-id="{{item.id}}"
+                      bindblur="inputQty"
+                    />
+                    <view class="qty-btn plus" data-id="{{item.id}}" data-delta="1" bindtap="bumpQty">+</view>
+                  </view>
+                </view>
+                <view class="price-tags">
+                  <text class="normal-tag">普通 ¥{{item._normalText}}</text>
+                  <text class="member-tag" wx:if="{{item._memberText}}">会员 ¥{{item._memberText}}</text>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </block>
+      <view class="safe-pad"></view>
+    </scroll-view>
+  </view>
+
+  <!-- 底部购物车 -->
+  <view class="cart-bar {{bill.isEmpty ? 'empty' : ''}}">
+    <view class="cart-left" bindtap="goCart">
+      <view class="cart-icon">
+        <text class="cart-emoji">🛒</text>
+        <text class="cart-badge" wx:if="{{!bill.isEmpty}}">{{bill.totalQty}}</text>
+      </view>
+      <view class="cart-price">
+        <text class="price" wx:if="{{!bill.isEmpty}}"><text class="yuan">¥</text>{{bill.payableText}}</text>
+        <text class="price-origin" wx:if="{{!bill.isEmpty && bill.totalDiscount > 0}}">¥{{bill.originTotalText}}</text>
+        <text wx:if="{{bill.isEmpty}}" class="cart-empty-text">购物车是空的</text>
+      </view>
+    </view>
+    <view class="cart-right">
+      <view class="cart-hint" wx:if="{{!bill.isEmpty && bill.nextFullReduceHint}}">{{bill.nextFullReduceHint}}</view>
+      <view class="cart-hint" wx:if="{{!bill.isEmpty && !bill.nextFullReduceHint && bill.usableCouponCount}}">{{bill.usableCouponCount}} 张券可用</view>
+      <view class="btn btn-sm {{bill.isEmpty ? 'btn-disabled' : ''}}" bindtap="goCart">去结算</view>
+    </view>
+  </view>
+
+  <!-- 免费入会弹窗 -->
+  <view class="modal-mask" wx:if="{{showJoinModal}}" bindtap="closeJoinModal"></view>
+  <view class="modal" wx:if="{{showJoinModal}}">
+    <view class="modal-title">👑 免费入会</view>
+    <input
+      class="modal-input"
+      placeholder="昵称（必填）"
+      placeholder-class="placeholder"
+      value="{{joinNickname}}"
+      data-field="joinNickname"
+      bindinput="onJoinInput"
+      maxlength="20"
+    />
+    <input
+      class="modal-input"
+      type="number"
+      placeholder="手机号（选填）"
+      placeholder-class="placeholder"
+      value="{{joinPhone}}"
+      data-field="joinPhone"
+      bindinput="onJoinInput"
+      maxlength="11"
+    />
+    <view class="modal-tip">入会后即享会员价，消费可攒积分升级会员等级。</view>
+    <view class="modal-btns">
+      <view class="btn btn-plain btn-sm" bindtap="closeJoinModal">取消</view>
+      <view class="btn btn-sm" bindtap="confirmJoin">立即入会</view>
+    </view>
+  </view>
+</view>

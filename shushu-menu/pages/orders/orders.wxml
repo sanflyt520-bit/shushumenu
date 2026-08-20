@@ -1,0 +1,71 @@
+<view class="page">
+  <view class="stats">
+    <view class="stat-card">
+      <text class="stat-label">今日订单</text>
+      <text class="stat-num">{{todayCount}}</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-label">今日营收</text>
+      <text class="stat-num price">¥{{todayTotal}}</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-label">今日优惠</text>
+      <text class="stat-num">¥{{todayDiscount}}</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="order-scroll" show-scrollbar="{{false}}">
+    <view class="summary-bar">
+      <text>累计订单 {{allCount}} 单 · 累计营收 ¥{{allTotal}}</text>
+      <text class="reset" bindtap="resetDemo">重置演示数据</text>
+    </view>
+
+    <view wx:for="{{orders}}" wx:key="id" class="order-card">
+      <view class="order-head">
+        <view class="order-head-left">
+          <text class="order-no">单号 {{item.no}}</text>
+          <text class="order-status {{item.refunded ? 'refunded' : item.paid ? 'paid' : 'unpaid'}}">{{item.paid ? item.payText : item.statusText}}</text>
+        </view>
+        <text class="order-time">{{item.dateStr}} {{item.timeStr}}</text>
+      </view>
+
+      <view class="pickup-bar" wx:if="{{item.paid}}">
+        <text class="pickup-no">取餐号 {{item.pickupNo}}</text>
+        <text class="pickup-phase">状态：{{item.phaseText}}</text>
+      </view>
+      <view class="pickup-bar refunded" wx:elif="{{item.refunded}}">
+        <text class="pickup-no">取餐号 {{item.pickupNo}}</text>
+        <text class="pickup-phase">已退款</text>
+      </view>
+
+      <view class="order-lines">
+        <text wx:for="{{item.lines}}" wx:for-item="line" wx:key="dishId" class="line-chip">
+          {{line.emoji}} {{line.name}} x{{line.qty}}
+        </text>
+      </view>
+      <view class="order-foot">
+        <view class="order-discount" wx:if="{{item.totalDiscount > 0}}">
+          优惠 -¥{{item.totalDiscountText}}
+        </view>
+        <view class="order-pay">
+          <text>实付</text>
+          <text class="price">¥{{item.payableText}}</text>
+        </view>
+      </view>
+      <view class="order-remark" wx:if="{{item.remark}}">备注：{{item.remark}}</view>
+
+      <view class="order-actions">
+        <view class="action-btn primary" wx:if="{{item.paid && item.nextAction}}" data-id="{{item.id}}" catchtap="advancePhase">{{item.nextAction}}</view>
+        <view class="action-btn danger" wx:if="{{item.paid}}" data-id="{{item.id}}" catchtap="refund">退款</view>
+        <view class="action-btn ghost" data-id="{{item.id}}" catchtap="deleteOrder">删除</view>
+      </view>
+    </view>
+
+    <view wx:if="{{!orders.length}}" class="empty">
+      <text class="empty-emoji">🧾</text>
+      <text class="empty-tip">还没有订单</text>
+    </view>
+
+    <view class="safe-pad"></view>
+  </scroll-view>
+</view>

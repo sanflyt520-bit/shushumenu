@@ -1,0 +1,102 @@
+<view class="page">
+  <!-- 顾客身份卡 -->
+  <view class="id-card">
+    <view class="id-emoji">🐭</view>
+    <view class="id-main">
+      <view class="id-title">{{shopName}} · 顾客端</view>
+      <view class="id-sub">本机身份 {{userIdMasked}}</view>
+      <view class="id-tip">领券 / 兑换码仅限本机使用，换手机需接云端</view>
+    </view>
+  </view>
+
+  <!-- 会员卡片 -->
+  <view class="card member-card">
+    <view class="member-head">
+      <text class="member-icon">👑</text>
+      <view class="member-main">
+        <view class="member-name" wx:if="{{isMember}}">{{memberNickname}} · {{memberLevelName}}</view>
+        <view class="member-name" wx:else>还不是会员</view>
+        <view class="member-sub" wx:if="{{isMember}}">{{memberPoints}} 积分 · 消费 1 元 = 1 分</view>
+        <view class="member-sub" wx:else>免费入会，立享会员价</view>
+      </view>
+      <view class="member-join" bindtap="goMenu">{{isMember ? '去消费' : '去入会'}}</view>
+    </view>
+  </view>
+
+  <!-- 商家后台 -->
+  <view class="card admin-card">
+    <view class="admin-row">
+      <view class="admin-main">
+        <view class="admin-title">商家后台</view>
+        <view class="admin-sub {{adminUnlocked ? 'on' : ''}}">{{adminUnlocked ? '已解锁' : '已锁定'}} · 在「兑换码」输 CDK 进入</view>
+      </view>
+      <view wx:if="{{adminUnlocked}}" class="admin-btns">
+        <view class="admin-btn" bindtap="goManage">进入</view>
+        <view class="admin-btn ghost" bindtap="lockAdmin">锁定</view>
+      </view>
+      <view wx:else class="admin-btns">
+        <view class="admin-btn" bindtap="goRedeem">去解锁</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 卡包 -->
+  <view class="card">
+    <view class="card-title">
+      <text>我的卡包</text>
+      <text class="sub">已领 {{couponCount}} · 已兑换 {{codeCount}}</text>
+    </view>
+
+    <view wx:if="{{!couponCount && !codeCount}}" class="wallet-empty">
+      <text>卡包空空，去「领券中心」领一张或输个「兑换码」吧～</text>
+    </view>
+
+    <!-- 已领限量券 -->
+    <view wx:if="{{couponCount}}" class="wallet-group-title">已领券</view>
+    <view wx:for="{{coupons}}" wx:key="promoId" class="ticket {{item.expired || item.disabled ? 'invalid' : ''}}">
+      <view class="ticket-left">
+        <text class="ticket-money"><text class="yuan">¥</text>{{item.amountText}}</text>
+        <text class="ticket-th">满 {{item.thresholdText}}</text>
+      </view>
+      <view class="ticket-right">
+        <text class="ticket-name">{{item.name}}</text>
+        <text class="ticket-flag">{{item.disabled ? '活动已停用' : item.expired ? '已过期' : (item.validUntil ? '有效期至 ' + item.validUntil : '长期有效')}}</text>
+      </view>
+    </view>
+
+    <!-- 已兑换码 -->
+    <view wx:if="{{codeCount}}" class="wallet-group-title">已兑换码</view>
+    <view wx:for="{{codes}}" wx:key="code" class="ticket code-ticket">
+      <view class="ticket-left">
+        <text class="ticket-money"><text class="yuan">¥</text>{{item.amountText}}</text>
+        <text class="ticket-th">满 {{item.thresholdText}}</text>
+      </view>
+      <view class="ticket-right">
+        <text class="ticket-name">{{item.name}}</text>
+        <text class="ticket-flag">兑换码 {{item.code}} · 仅本人可用</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 入口 -->
+  <view class="card entry-card">
+    <view class="entry" bindtap="goClaim">
+      <text class="entry-emoji">🎫</text>
+      <text class="entry-text">领券中心</text>
+    </view>
+    <view class="entry" bindtap="goRedeem">
+      <text class="entry-emoji">🔑</text>
+      <text class="entry-text">兑换码</text>
+    </view>
+    <view class="entry" bindtap="goOrders">
+      <text class="entry-emoji">🧾</text>
+      <text class="entry-text">我的订单</text>
+    </view>
+    <view class="entry" bindtap="goMenu">
+      <text class="entry-emoji">🍽</text>
+      <text class="entry-text">去点菜</text>
+    </view>
+  </view>
+
+  <view class="safe-pad"></view>
+</view>

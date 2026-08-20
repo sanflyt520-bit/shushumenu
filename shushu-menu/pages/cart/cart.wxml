@@ -1,0 +1,124 @@
+<view class="page">
+  <scroll-view scroll-y class="cart-scroll" show-scrollbar="{{false}}">
+    <!-- 已选菜品 -->
+    <view class="card">
+      <view class="card-title">
+        <text>已选菜品</text>
+        <text class="sub">共 {{bill.totalQty}} 份</text>
+      </view>
+
+      <view wx:if="{{bill.lines.length === 0}}" class="empty">
+        <text class="empty-emoji">🐭</text>
+        <text class="empty-tip">购物车空空如也</text>
+      </view>
+
+      <view wx:for="{{bill.lines}}" wx:key="dishId" class="line-item">
+        <text class="line-emoji">{{item.emoji}}</text>
+        <view class="line-main">
+          <view class="line-name">{{item.name}}</view>
+          <view class="line-price-row">
+            <text class="unit">¥{{item.unitPriceText}} x {{item.qty}}</text>
+            <text wx:if="{{item.hasCut || item.secondHalfSaved}}" class="line-tag">{{item.tagText}}</text>
+          </view>
+        </view>
+        <view class="line-right">
+          <text class="price"><text class="yuan">¥</text>{{item.lineTotalText}}</text>
+          <view class="qty-box">
+            <view class="qty-btn minus" data-id="{{item.dishId}}" data-delta="-1" bindtap="bumpQty">-</view>
+            <input class="qty-input" type="number" value="{{item.qty}}" data-id="{{item.dishId}}" bindblur="setQty" />
+            <view class="qty-btn plus" data-id="{{item.dishId}}" data-delta="1" bindtap="bumpQty">+</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 优惠明细 -->
+    <view class="card" wx:if="{{bill.appliedPromos.length}}">
+      <view class="card-title">优惠明细</view>
+      <view wx:for="{{bill.appliedPromos}}" wx:key="index" class="promo-row">
+        <view class="promo-name">
+          <text class="promo-dot">🧀</text>
+          <text>{{item.name}}</text>
+        </view>
+        <text class="promo-amount">-¥{{item.amountText}}</text>
+      </view>
+      <view class="promo-total">
+        <text>合计优惠</text>
+        <text class="price">-¥{{bill.totalDiscountText}}</text>
+      </view>
+    </view>
+
+    <!-- 优惠券 -->
+    <view class="card coupon-card">
+      <!-- 展开/收起只绑在标题行，避免点券时被冒泡二次切换 -->
+      <view class="card-title" bindtap="toggleCouponPanel">
+        <text>优惠券</text>
+        <view class="coupon-summary">
+          <text wx:if="{{bill.usedCoupon}}" class="coupon-used">{{bill.usedCoupon.name}} -¥{{bill.couponText}}</text>
+          <text wx:elif="{{bill.usableCouponCount}}" class="coupon-tip">{{bill.usableCouponCount}} 张券可用</text>
+          <text wx:else class="coupon-none">暂无可用券</text>
+          <text class="arrow">{{couponOpened ? '▾' : '▸'}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{couponOpened}}" class="coupon-list">
+        <view
+          wx:for="{{bill.availableCoupons}}"
+          wx:key="id"
+          class="coupon-item {{item.usable ? '' : 'disabled'}} {{selectedCouponId === item.id ? 'selected' : ''}}"
+          data-id="{{item.id}}"
+          catchtap="selectCoupon"
+        >
+          <view class="coupon-left">
+            <text class="coupon-money"><text class="yuan">¥</text>{{item.amountText}}</text>
+            <text class="coupon-th">满 {{item.thresholdText}}</text>
+          </view>
+          <view class="coupon-right">
+            <view class="coupon-name-row">
+              <text class="coupon-kind kind-{{item.kind}}">{{item.kind === 'public' ? '店铺券' : item.kind === 'claim' ? '已领' : '兑换码'}}</text>
+              <text class="coupon-name">{{item.name}}</text>
+            </view>
+            <text class="coupon-hint">{{item.hint}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="card">
+      <view class="card-title">备注</view>
+      <textarea
+        class="remark-input"
+        placeholder="口味偏好、忌口、少油少盐等…"
+        placeholder-class="placeholder"
+        maxlength="120"
+        value="{{remark}}"
+        bindinput="onRemarkInput"
+      />
+    </view>
+
+    <!-- 凑单提示 -->
+    <view class="hint-bar" wx:if="{{bill.nextFullReduceHint}}">
+      <text>💡 {{bill.nextFullReduceHint}}</text>
+    </view>
+
+    <view class="safe-pad"></view>
+  </scroll-view>
+
+  <!-- 底部结算 -->
+  <view class="footer">
+    <view class="footer-price">
+      <view class="price-row">
+        <text class="price-label">应付</text>
+        <text class="price total-price"><text class="yuan">¥</text>{{bill.payableText}}</text>
+      </view>
+      <view class="price-row sub">
+        <text wx:if="{{bill.totalDiscount > 0}}">已优惠 ¥{{bill.totalDiscountText}}</text>
+        <text wx:if="{{bill.packFee > 0}}">含打包费 ¥{{bill.packFeeText}}</text>
+      </view>
+    </view>
+    <view class="btn {{submitting || bill.isEmpty || !bill.reachMinOrder ? 'btn-disabled' : ''}}" bindtap="submitOrder">
+      {{submitting ? '支付中…' : (bill.isEmpty ? '去点菜' : '确认下单')}}
+    </view>
+  </view>
+</view>

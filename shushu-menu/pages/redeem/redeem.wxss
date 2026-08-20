@@ -1,0 +1,66 @@
+.page {
+  padding: 24rpx;
+}
+
+.redeem-input-row {
+  display: flex;
+  align-items: center;
+  background: #faf4ec;
+  border: 2rpx solid var(--line);
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.redeem-input {
+  flex: 1;
+  height: 92rpx;
+  font-size: 30rpx;
+  letter-spacing: 2rpx;
+}
+
+.redeem-btn {
+  margin-bottom: 12rpx;
+}
+
+.redeem-empty {
+  font-size: 24rpx;
+  color: var(--text-3);
+  padding: 12rpx 0;
+}
+
+.redeem-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 0;
+  border-bottom: 2rpx solid var(--line);
+}
+
+.redeem-item:last-child {
+  border-bottom: none;
+}
+
+.redeem-item-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.redeem-code {
+  font-size: 28rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  color: var(--primary-deep);
+}
+
+.redeem-name {
+  font-size: 22rpx;
+  color: var(--text-2);
+  margin-top: 4rpx;
+}
+
+.redeem-amt {
+  font-size: 24rpx;
+  color: var(--price);
+  font-weight: 600;
+}

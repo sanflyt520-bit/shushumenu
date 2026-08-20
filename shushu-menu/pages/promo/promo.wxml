@@ -1,0 +1,83 @@
+<view class="page">
+  <!-- 商家模式：优惠发放管理 -->
+  <block wx:if="{{isOwner}}">
+    <view class="add-bar">
+      <view class="btn btn-ghost btn-sm" bindtap="goAdd">+ 新增优惠</view>
+      <view class="btn btn-ghost btn-sm" bindtap="goCodes">兑换码</view>
+      <view class="hint">满减 / 折扣 / 优惠券 / 第二份半价 / 限量领券</view>
+    </view>
+
+    <scroll-view scroll-y class="promo-scroll" show-scrollbar="{{false}}">
+      <view wx:for="{{promos}}" wx:key="id" class="promo-card">
+        <view class="promo-header">
+          <view class="promo-tag type-{{item.type}}">{{typeLabel[item.type]}}</view>
+          <view class="promo-name {{!item.enabled ? 'off' : ''}}">{{item.name}}</view>
+          <switch checked="{{item.enabled}}" color="#FF8A3D" data-id="{{item.id}}" bindchange="togglePromo" />
+        </view>
+
+        <view class="promo-body" bindtap="goEdit" data-id="{{item.id}}">
+          <view class="promo-detail">
+            <text wx:if="{{item.type === 'fullReduce'}}">满 ¥{{item.threshold}} 减 ¥{{item.amount}}</text>
+            <text wx:if="{{item.type === 'discount'}}">整单 {{item.rate * 10}} 折</text>
+            <text wx:if="{{item.type === 'coupon'}}">满 ¥{{item.threshold}} 减 ¥{{item.amount}}</text>
+            <text wx:if="{{item.type === 'secondHalf'}}">{{item.scope.length ? '指定饮品' : '全部商品'}} 第二份半价</text>
+            <text wx:if="{{item.type === 'claim'}}">满 ¥{{item.threshold}} 减 ¥{{item.amount}} · 已领 {{item.claimed}}/{{item.total}} · 每人限 {{item.perUserLimit}}</text>
+          </view>
+          <view class="promo-valid">有效期：{{item.validUntil || '长期有效'}}</view>
+        </view>
+
+        <view class="promo-footer">
+          <text class="status {{item.enabled ? 'on' : 'off'}}">{{item.enabled ? '进行中' : '已暂停'}}</text>
+          <text class="del" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="deletePromo">删除</text>
+        </view>
+      </view>
+
+      <view class="empty" wx:if="{{!promos.length}}">
+        <text class="empty-emoji">🧀</text>
+        <text class="empty-tip">还没有优惠活动，点上方「+ 新增优惠」创建</text>
+      </view>
+
+      <view class="safe-pad"></view>
+    </scroll-view>
+  </block>
+
+  <!-- 顾客模式：可领取的优惠券 -->
+  <block wx:else>
+    <view class="tip-bar">🎫 限量发放，领完即止，领取后存入卡包结账可用。商家请在「我的 → 兑换码」输入 CDK 解锁发放管理。</view>
+
+    <scroll-view scroll-y class="claim-scroll" show-scrollbar="{{false}}">
+      <view wx:for="{{claims}}" wx:key="id" class="claim-card">
+        <view class="claim-left">
+          <text class="claim-money"><text class="yuan">¥</text>{{item.amountText}}</text>
+          <text class="claim-th">满 {{item.thresholdText}} 可用</text>
+        </view>
+
+        <view class="claim-mid">
+          <view class="claim-name">{{item.name}}</view>
+          <view class="claim-progress">
+            <view class="claim-bar">
+              <view class="claim-bar-fill remaining" style="width: {{item.total ? (item.remaining / item.total * 100) : 0}}%"></view>
+            </view>
+            <text class="claim-progress-text">剩余 {{item.remaining}}/{{item.total}} 份 · 每人限 {{item.perUserLimit}}</text>
+          </view>
+          <view class="claim-valid">有效期：{{item.validUntil || '长期有效'}}</view>
+        </view>
+
+        <view class="claim-right">
+          <view
+            class="claim-btn {{item.status === 'can' ? '' : 'disabled'}}"
+            data-id="{{item.id}}"
+            bindtap="claim"
+          >{{item.status === 'can' ? '领取' : item.statusText}}</view>
+        </view>
+      </view>
+
+      <view class="empty" wx:if="{{!claims.length}}">
+        <text class="empty-emoji">🧀</text>
+        <text class="empty-tip">商家还没有发放限量券</text>
+      </view>
+
+      <view class="safe-pad"></view>
+    </scroll-view>
+  </block>
+</view>

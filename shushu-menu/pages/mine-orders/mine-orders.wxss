@@ -1,0 +1,103 @@
+.page {
+  padding: 24rpx;
+}
+
+.order-card {
+  background: var(--card);
+  border-radius: 20rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(180, 140, 100, 0.06);
+}
+
+.order-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14rpx;
+  border-bottom: 2rpx solid var(--line);
+}
+
+.order-no {
+  font-size: 24rpx;
+  color: var(--text-2);
+}
+
+.order-head-left {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.order-status {
+  font-size: 20rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.order-status.paid {
+  background: rgba(52, 179, 122, 0.12);
+  color: var(--ok);
+}
+
+.order-status.unpaid {
+  background: rgba(240, 153, 123, 0.14);
+  color: var(--primary-deep);
+}
+
+.order-status.refunded {
+  background: #f3ece5;
+  color: var(--text-3);
+}
+
+.pickup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--primary-soft);
+  border-radius: 12rpx;
+  padding: 12rpx 18rpx;
+  margin: 14rpx 0 4rpx;
+}
+
+.pickup-no {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--primary-deep);
+}
+
+.pickup-phase {
+  font-size: 22rpx;
+  color: var(--text-2);
+}
+
+.order-time {
+  font-size: 22rpx;
+  color: var(--text-3);
+}
+
+.order-lines {
+  font-size: 28rpx;
+  padding: 16rpx 0;
+  line-height: 1.6;
+}
+
+.order-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.order-discount {
+  font-size: 22rpx;
+  color: var(--ok);
+}
+
+.order-pay {
+  font-size: 24rpx;
+  color: var(--text-2);
+}
+
+.order-pay .price {
+  font-size: 34rpx;
+}

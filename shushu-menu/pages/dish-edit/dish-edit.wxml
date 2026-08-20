@@ -1,0 +1,142 @@
+<view class="page">
+  <view class="form card">
+    <view class="field">
+      <text class="field-label">菜名</text>
+      <input
+        class="field-input"
+        placeholder="输入菜品名称"
+        placeholder-class="placeholder"
+        data-field="name"
+        value="{{dish.name}}"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="field image-field">
+      <text class="field-label">图片</text>
+      <view class="image-box">
+        <image
+          wx:if="{{dish.image}}"
+          class="dish-img"
+          src="{{dish.image}}"
+          mode="aspectFill"
+          bindtap="chooseImage"
+        />
+        <view wx:else class="image-placeholder" bindtap="chooseImage">
+          <text class="cam">📷</text>
+          <text class="cam-tip">拍照 / 相册</text>
+        </view>
+        <view wx:if="{{dish.image}}" class="image-actions">
+          <view class="image-btn" catchtap="chooseImage">更换</view>
+          <view class="image-btn remove" catchtap="removeImage">删除</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field-label">分类</text>
+      <picker class="field-input" mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="picker-value">
+          {{dish.category || '请选择分类'}}
+          <text class="arrow">▾</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="field-label">图标</text>
+      <view class="emoji-preview" bindtap="toggleEmojiPicker">
+        <text class="emoji-big">{{dish.emoji}}</text>
+        <text class="arrow">▾</text>
+      </view>
+    </view>
+
+    <view class="emoji-picker" wx:if="{{showEmojiPicker}}">
+      <text
+        wx:for="{{emojis}}"
+        wx:key="*this"
+        class="emoji-item {{dish.emoji === item ? 'selected' : ''}}"
+        data-emoji="{{item}}"
+        bindtap="pickEmoji"
+      >{{item}}</text>
+    </view>
+
+    <view class="field">
+      <text class="field-label">原价</text>
+      <input
+        class="field-input"
+        type="digit"
+        placeholder="0.00"
+        placeholder-class="placeholder"
+        data-field="price"
+        value="{{dish.price}}"
+        bindinput="onInput"
+      />
+      <text class="unit">元</text>
+    </view>
+
+    <view class="field">
+      <text class="field-label">会员价</text>
+      <input
+        class="field-input"
+        type="digit"
+        placeholder="可选，不填则按原价"
+        placeholder-class="placeholder"
+        data-field="memberPrice"
+        value="{{dish.memberPrice}}"
+        bindinput="onInput"
+      />
+      <text class="unit">元</text>
+    </view>
+
+    <view class="field">
+      <text class="field-label">特价</text>
+      <input
+        class="field-input"
+        type="digit"
+        placeholder="可选，特价优先于会员价"
+        placeholder-class="placeholder"
+        data-field="specialPrice"
+        value="{{dish.specialPrice}}"
+        bindinput="onInput"
+      />
+      <text class="unit">元</text>
+    </view>
+
+    <view class="field">
+      <text class="field-label">描述</text>
+      <input
+        class="field-input"
+        placeholder="简短卖点，展示在菜单中"
+        placeholder-class="placeholder"
+        data-field="desc"
+        value="{{dish.desc}}"
+        bindinput="onInput"
+      />
+    </view>
+
+    <view class="tag-field">
+      <view class="field-label">标签</view>
+      <view class="tag-edit-row">
+        <input
+          class="tag-input"
+          placeholder="输入标签后回车"
+          placeholder-class="placeholder"
+          value="{{tagInput}}"
+          bindinput="onTagInput"
+          confirm-type="done"
+          bindconfirm="addTag"
+        />
+        <view class="btn btn-sm btn-ghost" bindtap="addTag">添加</view>
+      </view>
+      <view class="tag-list">
+        <text wx:for="{{dish.tags}}" wx:key="*this" class="tag">{{item}} <text class="tag-close" data-tag="{{item}}" bindtap="removeTag">×</text></text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tip">💡 特价 > 会员价 > 原价，系统自动取当前最优惠价。</view>
+
+  <view class="btn save-btn" bindtap="save">保存菜品</view>
+  <view class="safe-pad"></view>
+</view>
